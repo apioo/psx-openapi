@@ -12,32 +12,40 @@ class Reference implements \JsonSerializable, \PSX\Record\RecordableInterface
 {
     #[Key('$ref')]
     protected ?string $ref = null;
+
     protected ?string $summary = null;
     protected ?string $description = null;
+
     public function setRef(?string $ref): void
     {
         $this->ref = $ref;
     }
+
     public function getRef(): ?string
     {
         return $this->ref;
     }
+
     public function setSummary(?string $summary): void
     {
         $this->summary = $summary;
     }
+
     public function getSummary(): ?string
     {
         return $this->summary;
     }
+
     public function setDescription(?string $description): void
     {
         $this->description = $description;
     }
+
     public function getDescription(): ?string
     {
         return $this->description;
     }
+
     /**
      * @return \PSX\Record\RecordInterface<mixed>
      */
@@ -50,6 +58,7 @@ class Reference implements \JsonSerializable, \PSX\Record\RecordableInterface
         $record->put('description', $this->description);
         return $record;
     }
+
     public function jsonSerialize(): object
     {
         return (object) $this->toRecord()->getAll();

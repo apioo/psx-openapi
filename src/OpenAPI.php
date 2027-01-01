@@ -12,46 +12,58 @@ class OpenAPI implements \JsonSerializable, \PSX\Record\RecordableInterface
     protected ?string $openapi = '3.1.2';
     protected ?Info $info = null;
     protected ?string $jsonSchemaDialect = null;
+
     /**
      * @var array<Server>|null
      */
     protected ?array $servers = null;
+
     protected ?Paths $paths = null;
     protected ?Webhooks $webhooks = null;
     protected ?Components $components = null;
+
     /**
      * @var array<SecurityRequirement>|null
      */
     protected ?array $security = null;
+
     /**
      * @var array<Tag>|null
      */
     protected ?array $tags = null;
+
     protected ?ExternalDocs $externalDocs = null;
+
     public function setOpenapi(?string $openapi): void
     {
         $this->openapi = $openapi;
     }
+
     public function getOpenapi(): ?string
     {
         return $this->openapi;
     }
+
     public function setInfo(?Info $info): void
     {
         $this->info = $info;
     }
+
     public function getInfo(): ?Info
     {
         return $this->info;
     }
+
     public function setJsonSchemaDialect(?string $jsonSchemaDialect): void
     {
         $this->jsonSchemaDialect = $jsonSchemaDialect;
     }
+
     public function getJsonSchemaDialect(): ?string
     {
         return $this->jsonSchemaDialect;
     }
+
     /**
      * @param array<Server>|null $servers
      */
@@ -59,6 +71,7 @@ class OpenAPI implements \JsonSerializable, \PSX\Record\RecordableInterface
     {
         $this->servers = $servers;
     }
+
     /**
      * @return array<Server>|null
      */
@@ -66,30 +79,37 @@ class OpenAPI implements \JsonSerializable, \PSX\Record\RecordableInterface
     {
         return $this->servers;
     }
+
     public function setPaths(?Paths $paths): void
     {
         $this->paths = $paths;
     }
+
     public function getPaths(): ?Paths
     {
         return $this->paths;
     }
+
     public function setWebhooks(?Webhooks $webhooks): void
     {
         $this->webhooks = $webhooks;
     }
+
     public function getWebhooks(): ?Webhooks
     {
         return $this->webhooks;
     }
+
     public function setComponents(?Components $components): void
     {
         $this->components = $components;
     }
+
     public function getComponents(): ?Components
     {
         return $this->components;
     }
+
     /**
      * @param array<SecurityRequirement>|null $security
      */
@@ -97,6 +117,7 @@ class OpenAPI implements \JsonSerializable, \PSX\Record\RecordableInterface
     {
         $this->security = $security;
     }
+
     /**
      * @return array<SecurityRequirement>|null
      */
@@ -104,6 +125,7 @@ class OpenAPI implements \JsonSerializable, \PSX\Record\RecordableInterface
     {
         return $this->security;
     }
+
     /**
      * @param array<Tag>|null $tags
      */
@@ -111,6 +133,7 @@ class OpenAPI implements \JsonSerializable, \PSX\Record\RecordableInterface
     {
         $this->tags = $tags;
     }
+
     /**
      * @return array<Tag>|null
      */
@@ -118,14 +141,17 @@ class OpenAPI implements \JsonSerializable, \PSX\Record\RecordableInterface
     {
         return $this->tags;
     }
+
     public function setExternalDocs(?ExternalDocs $externalDocs): void
     {
         $this->externalDocs = $externalDocs;
     }
+
     public function getExternalDocs(): ?ExternalDocs
     {
         return $this->externalDocs;
     }
+
     /**
      * @return \PSX\Record\RecordInterface<mixed>
      */
@@ -145,6 +171,7 @@ class OpenAPI implements \JsonSerializable, \PSX\Record\RecordableInterface
         $record->put('externalDocs', $this->externalDocs);
         return $record;
     }
+
     public function jsonSerialize(): object
     {
         return (object) $this->toRecord()->getAll();

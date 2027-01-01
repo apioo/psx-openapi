@@ -16,62 +16,77 @@ class Info implements \JsonSerializable, \PSX\Record\RecordableInterface
     protected ?Contact $contact = null;
     protected ?License $license = null;
     protected ?string $version = null;
+
     public function setTitle(?string $title): void
     {
         $this->title = $title;
     }
+
     public function getTitle(): ?string
     {
         return $this->title;
     }
+
     public function setSummary(?string $summary): void
     {
         $this->summary = $summary;
     }
+
     public function getSummary(): ?string
     {
         return $this->summary;
     }
+
     public function setDescription(?string $description): void
     {
         $this->description = $description;
     }
+
     public function getDescription(): ?string
     {
         return $this->description;
     }
+
     public function setTermsOfService(?string $termsOfService): void
     {
         $this->termsOfService = $termsOfService;
     }
+
     public function getTermsOfService(): ?string
     {
         return $this->termsOfService;
     }
+
     public function setContact(?Contact $contact): void
     {
         $this->contact = $contact;
     }
+
     public function getContact(): ?Contact
     {
         return $this->contact;
     }
+
     public function setLicense(?License $license): void
     {
         $this->license = $license;
     }
+
     public function getLicense(): ?License
     {
         return $this->license;
     }
+
     public function setVersion(?string $version): void
     {
         $this->version = $version;
     }
+
     public function getVersion(): ?string
     {
         return $this->version;
     }
+
     /**
      * @return \PSX\Record\RecordInterface<mixed>
      */
@@ -88,6 +103,7 @@ class Info implements \JsonSerializable, \PSX\Record\RecordableInterface
         $record->put('version', $this->version);
         return $record;
     }
+
     public function jsonSerialize(): object
     {
         return (object) $this->toRecord()->getAll();

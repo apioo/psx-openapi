@@ -12,30 +12,37 @@ class Server implements \JsonSerializable, \PSX\Record\RecordableInterface
     protected ?string $url = null;
     protected ?string $description = null;
     protected ?ServerVariables $variables = null;
+
     public function setUrl(?string $url): void
     {
         $this->url = $url;
     }
+
     public function getUrl(): ?string
     {
         return $this->url;
     }
+
     public function setDescription(?string $description): void
     {
         $this->description = $description;
     }
+
     public function getDescription(): ?string
     {
         return $this->description;
     }
+
     public function setVariables(?ServerVariables $variables): void
     {
         $this->variables = $variables;
     }
+
     public function getVariables(): ?ServerVariables
     {
         return $this->variables;
     }
+
     /**
      * @return \PSX\Record\RecordInterface<mixed>
      */
@@ -48,6 +55,7 @@ class Server implements \JsonSerializable, \PSX\Record\RecordableInterface
         $record->put('variables', $this->variables);
         return $record;
     }
+
     public function jsonSerialize(): object
     {
         return (object) $this->toRecord()->getAll();

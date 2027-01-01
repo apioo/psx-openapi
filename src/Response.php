@@ -13,38 +13,47 @@ class Response implements \JsonSerializable, \PSX\Record\RecordableInterface
     protected ?Headers $headers = null;
     protected ?MediaTypes $content = null;
     protected ?Links $links = null;
+
     public function setDescription(?string $description): void
     {
         $this->description = $description;
     }
+
     public function getDescription(): ?string
     {
         return $this->description;
     }
+
     public function setHeaders(?Headers $headers): void
     {
         $this->headers = $headers;
     }
+
     public function getHeaders(): ?Headers
     {
         return $this->headers;
     }
+
     public function setContent(?MediaTypes $content): void
     {
         $this->content = $content;
     }
+
     public function getContent(): ?MediaTypes
     {
         return $this->content;
     }
+
     public function setLinks(?Links $links): void
     {
         $this->links = $links;
     }
+
     public function getLinks(): ?Links
     {
         return $this->links;
     }
+
     /**
      * @return \PSX\Record\RecordInterface<mixed>
      */
@@ -58,6 +67,7 @@ class Response implements \JsonSerializable, \PSX\Record\RecordableInterface
         $record->put('links', $this->links);
         return $record;
     }
+
     public function jsonSerialize(): object
     {
         return (object) $this->toRecord()->getAll();
