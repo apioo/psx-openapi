@@ -369,4 +369,19 @@ class OpenAPITest extends TestCase
         $this->assertInstanceOf(OpenAPI::class, $openAPI);
         $this->assertEquals('List all pets', $openAPI->getPaths()?->get('/pets')?->getGet()?->getSummary());
     }
+
+    public function testParseComponents(): void
+    {
+        $mapper = new ObjectMapper(new SchemaManager());
+        $expect = (string) file_get_contents(__DIR__ . '/resources/openapi_components.json');
+
+        $openAPI = $mapper->readJson($expect, SchemaSource::fromClass(OpenAPI::class));
+
+        $this->assertInstanceOf(OpenAPI::class, $openAPI);
+        $this->assertEquals('o', $openAPI->getComponents()?->getPathItems()?->get('p')?->getGet()?->getOperationId());
+
+        $actual = Parser::encode($openAPI, JSON_PRETTY_PRINT);
+
+        $this->assertJsonStringEqualsJsonString($expect, $actual, $actual);
+    }
 }

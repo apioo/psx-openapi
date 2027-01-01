@@ -51,6 +51,9 @@
         },
         "callbacks": {
           "$ref": "Callbacks"
+        },
+        "pathItems": {
+          "$ref": "PathItems"
         }
       }
     },
@@ -219,6 +222,12 @@
         "operationId": {
           "type": "string"
         },
+        "parameters": {
+          "$ref": "LinkParameters"
+        },
+        "requestBody": {
+          "type": "any"
+        },
         "description": {
           "type": "string"
         },
@@ -232,6 +241,13 @@
       "type": "object",
       "additionalProperties": {
         "$ref": "Link"
+      }
+    },
+    "LinkParameters": {
+      "description": "A map representing parameters to pass to an operation. The key is the parameter name, the value a constant or a runtime expression.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "any"
       }
     },
     "MediaType": {
@@ -503,6 +519,13 @@
             "$ref": "Parameter"
           }
         }
+      }
+    },
+    "PathItems": {
+      "description": "An object to hold reusable Path Item Objects.",
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "PathItem"
       }
     },
     "Paths": {

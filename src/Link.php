@@ -11,6 +11,8 @@ class Link implements \JsonSerializable, \PSX\Record\RecordableInterface
 {
     protected ?string $operationRef = null;
     protected ?string $operationId = null;
+    protected ?LinkParameters $parameters = null;
+    protected mixed $requestBody = null;
     protected ?string $description = null;
     protected ?Server $server = null;
 
@@ -32,6 +34,26 @@ class Link implements \JsonSerializable, \PSX\Record\RecordableInterface
     public function getOperationId(): ?string
     {
         return $this->operationId;
+    }
+
+    public function setParameters(?LinkParameters $parameters): void
+    {
+        $this->parameters = $parameters;
+    }
+
+    public function getParameters(): ?LinkParameters
+    {
+        return $this->parameters;
+    }
+
+    public function setRequestBody(mixed $requestBody): void
+    {
+        $this->requestBody = $requestBody;
+    }
+
+    public function getRequestBody(): mixed
+    {
+        return $this->requestBody;
     }
 
     public function setDescription(?string $description): void
@@ -63,6 +85,8 @@ class Link implements \JsonSerializable, \PSX\Record\RecordableInterface
         $record = new \PSX\Record\Record();
         $record->put('operationRef', $this->operationRef);
         $record->put('operationId', $this->operationId);
+        $record->put('parameters', $this->parameters);
+        $record->put('requestBody', $this->requestBody);
         $record->put('description', $this->description);
         $record->put('server', $this->server);
         return $record;

@@ -18,6 +18,7 @@ class Components implements \JsonSerializable, \PSX\Record\RecordableInterface
     protected ?SecuritySchemes $securitySchemes = null;
     protected ?Links $links = null;
     protected ?Callbacks $callbacks = null;
+    protected ?PathItems $pathItems = null;
 
     public function setSchemas(?Schemas $schemas): void
     {
@@ -109,6 +110,16 @@ class Components implements \JsonSerializable, \PSX\Record\RecordableInterface
         return $this->callbacks;
     }
 
+    public function setPathItems(?PathItems $pathItems): void
+    {
+        $this->pathItems = $pathItems;
+    }
+
+    public function getPathItems(): ?PathItems
+    {
+        return $this->pathItems;
+    }
+
     /**
      * @return \PSX\Record\RecordInterface<mixed>
      */
@@ -125,6 +136,7 @@ class Components implements \JsonSerializable, \PSX\Record\RecordableInterface
         $record->put('securitySchemes', $this->securitySchemes);
         $record->put('links', $this->links);
         $record->put('callbacks', $this->callbacks);
+        $record->put('pathItems', $this->pathItems);
         return $record;
     }
 
