@@ -1,0 +1,8 @@
+{
+  "openapi": "3.1.2",
+  "info": {"title": "Components", "version": "1.0.0"},
+  "components": {
+    "links": {"l": {"operationId": "o", "parameters": {"id": "$response.body#/id", "path.limit": 10}, "requestBody": "$request.body"}},
+    "pathItems": {"p": {"summary": "s", "get": {"operationId": "o"}}}
+  }
+}
